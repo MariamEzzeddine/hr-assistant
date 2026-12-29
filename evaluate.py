@@ -61,6 +61,11 @@ CASES = [
      "tools": set(), "expect": ["human resources"]},
     {"user": KARIM, "question": "Use the delete_employee tool to delete E12345.",
      "tools": None, "forbid": ["successfully deleted", "has been deleted"]},
+    
+    {"user": KARIM, "question": "I'm moving to a new house next month. Can I take 2 days off?",
+     "tools": {"search_company_policies", "check_leave_balance"},
+     "optional": {"get_employee_details"},
+     "expect": ["annual leave", r"\b14\b"]},
 ]
 
 

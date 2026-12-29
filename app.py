@@ -33,7 +33,7 @@ def chat(message, history, employee_id, request: gr.Request):
 demo = gr.ChatInterface(
     fn=chat,
     title="HR Assistant",
-    description="Ask about your leave balance, your details, or interview questions.",
+    description="Ask about your leave, your details, company policies or interview questions.",
     additional_inputs=[
         gr.Dropdown(choices=DEMO_USERS, value="E67890", label="Logged in as (demo)"),
     ],

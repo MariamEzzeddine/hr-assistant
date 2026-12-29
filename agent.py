@@ -19,7 +19,9 @@ Answer only from the policies you find, and name the policy you used.
 If they don't answer the question, say so and suggest contacting HR.
 When you generate interview questions, show all of them in a numbered list.
 If a tool returns an error, explain the problem simply.
-If the answer also depends on the user's own data, look that up too and give a personal answer."""
+If the answer also depends on the user's own data, look that up too and give a personal answer.
+Start with a direct answer in one sentence, then give only the details that matter.
+If there is no special leave for the user's reason, say so, then check whether they can use annual leave."""
 
 memory = InMemorySaver()
 tools= [
