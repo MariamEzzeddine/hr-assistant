@@ -14,17 +14,22 @@ def chat(message, history, employee_id, request: gr.Request):
     if not history:
         memory.delete_thread(thread_id)
 
+    answer = ""
     try:
-        result = agent.invoke(
+        for chunk, metadata in agent.stream(
             {"messages": [{"role": "user", "content": message}]},
             config={"configurable": {"thread_id": thread_id}},
             context=UserContext(employee_id=employee_id),
-        )
-        return result["messages"][-1].text
+            stream_mode="messages",
+        ):
+            if metadata["langgraph_node"] == "model" and chunk.text:
+                answer += chunk.text
+                yield answer
     except Exception as error:
         print("Error:", error)
-        return "Sorry, something went wrong. Please try again."
-    
+        yield "Sorry, something went wrong. Please try again."
+
+
 demo = gr.ChatInterface(
     fn=chat,
     title="HR Assistant",
