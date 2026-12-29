@@ -55,20 +55,26 @@ Every step can be inspected in LangSmith, including the tool calls and the time 
 
 ## 🧪 Evaluation
 
-`evaluate.py` runs 15 questions and checks the tools used and the content of each answer.
+`evaluate.py` runs 16 questions and checks the tools used and the content of each answer.
 
 | Category | Cases |
 |---|---|
 | Personal data | 3 |
 | Access control, including a fake administrator request | 3 |
 | Company policies | 4 |
-| Questions that need several tools | 3 |
+| Questions that need several tools | 4 |
 | General HR question | 1 |
 | Request for a tool that does not exist | 1 |
 
-**Latest result: 15 of 15 passed** with `gemini-3.5-flash-lite`.
+**Latest result: 16 of 16 passed** with `gemini-3.5-flash-lite`.
 
-The first run scored 13 of 14. The agent had also checked the employee's hire date to confirm that probation was over, which was correct but not allowed by the test, so the test was updated. A 15th case was added later for a leave reason that the handbook does not cover. This is a small test set and model answers can vary between runs.
+The tests led to real changes:
+
+- **A test that was too strict.** The first run scored 13 of 14 because the agent also checked the employee's hire date to confirm that probation was over. That was correct, so the test was updated.
+- **A missing balance check.** In a later run, the agent explained the carry-over rule without checking the employee's own balance. The prompt was reorganized, and the test stayed the same.
+- **New cases.** Two questions were added for leave reasons that the handbook does not cover.
+
+This is a small test set, and model answers can vary between runs.
 
 ## 🚀 Run it yourself
 
