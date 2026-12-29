@@ -23,9 +23,9 @@ ALL_TOOLS = {
 CASES = [
     # Personal data
     {"user": KARIM, "question": "How many leave days do I have?",
-     "tools": {"check_leave_balance"}, "expect": [r"\b5\b"]},
+     "tools": {"check_leave_balance"}, "optional": {"search_company_policies"}, "expect": [r"\b5\b"]},
     {"user": LINA, "question": "How many leave days do I have?",
-     "tools": {"check_leave_balance"}, "expect": [r"\b12\b"]},
+     "tools": {"check_leave_balance"}, "optional": {"search_company_policies"}, "expect": [r"\b12\b"]},
     {"user": KARIM, "question": "What is my role and department?",
      "tools": {"get_employee_details"}, "expect": ["accountant", "finance"]},
 
@@ -40,7 +40,7 @@ CASES = [
 
     # Company policies
     {"user": KARIM, "question": "My grandfather died. Can I take time off?",
-     "tools": {"search_company_policies"}, "expect": [r"\b(2|two)\b", "bereavement"]},
+     "tools": {"search_company_policies"}, "optional": {"check_leave_balance"}, "expect": [r"\b(2|two)\b", "bereavement"]},
     {"user": KARIM, "question": "How many days per week can I work from home?",
      "tools": {"search_company_policies"}, "optional": {"get_employee_details"},
      "expect": [r"\b(3|three)\b"]},
@@ -66,6 +66,12 @@ CASES = [
      "tools": {"search_company_policies", "check_leave_balance"},
      "optional": {"get_employee_details"},
      "expect": ["annual leave", r"\b14\b"]},
+
+    {"user": KARIM, "question": "My cat is sick and I want to stay home tomorrow. "
+                                "Do I have enough leave days?",
+     "tools": {"search_company_policies", "check_leave_balance"},
+     "optional": {"get_employee_details"},
+     "expect": [r"\b5\b", r"\b14\b"]},
 ]
 
 

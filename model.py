@@ -7,6 +7,6 @@ load_dotenv()
 llm = ChatGoogleGenerativeAI(
     model=os.environ["MODEL_NAME"],
     timeout=30,
-    max_retries=1,
+    max_retries=3,
 )
 
